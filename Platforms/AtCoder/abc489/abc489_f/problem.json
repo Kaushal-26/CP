@@ -1,0 +1,39 @@
+{
+  "batch": {
+    "id": "3c811245-8bf4-447c-95f7-d3fc5463b4d8",
+    "size": 7
+  },
+  "createdAt": "2026-12-20T17:30:06+05:30",
+  "group": "AtCoder - UNIQUE VISION Programming Contest 2026 (ChristmasAtCoder Beginner Contest 489)",
+  "input": {
+    "type": "stdin"
+  },
+  "languages": {
+    "java": {
+      "mainClass": "Main",
+      "taskClass": "FKochCurve"
+    }
+  },
+  "memoryLimit": 1024,
+  "name": "F - Koch Curve",
+  "output": {
+    "type": "stdout"
+  },
+  "testType": "single",
+  "tests": [
+    {
+      "input": "FLFRRFLF\n3 148\n",
+      "output": "34\n"
+    },
+    {
+      "input": "FF\n100 10000000000\n",
+      "output": "10000000000\n"
+    },
+    {
+      "input": "FFFLLLFRFFFLFFFFFRFFFFFFFFFFLFFRRFLFFFFFFFFFRFFFFF\n74 998244353998244353\n",
+      "output": "138971\n"
+    }
+  ],
+  "timeLimit": 2000,
+  "url": "https://atcoder.jp/contests/abc489/tasks/abc489_f"
+}

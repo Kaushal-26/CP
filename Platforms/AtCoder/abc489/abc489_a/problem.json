@@ -1,0 +1,39 @@
+{
+  "batch": {
+    "id": "3c811245-8bf4-447c-95f7-d3fc5463b4d8",
+    "size": 7
+  },
+  "createdAt": "2026-12-20T17:30:06+05:30",
+  "group": "AtCoder - UNIQUE VISION Programming Contest 2026 (ChristmasAtCoder Beginner Contest 489)",
+  "input": {
+    "type": "stdin"
+  },
+  "languages": {
+    "java": {
+      "mainClass": "Main",
+      "taskClass": "AAdventCalendar"
+    }
+  },
+  "memoryLimit": 1024,
+  "name": "A - Advent Calendar",
+  "output": {
+    "type": "stdout"
+  },
+  "testType": "single",
+  "tests": [
+    {
+      "input": "20\n",
+      "output": "4\n"
+    },
+    {
+      "input": "24\n",
+      "output": "0\n"
+    },
+    {
+      "input": "17\n",
+      "output": "7\n"
+    }
+  ],
+  "timeLimit": 2000,
+  "url": "https://atcoder.jp/contests/abc489/tasks/abc489_a"
+}
