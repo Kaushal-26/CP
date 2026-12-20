@@ -176,15 +176,28 @@ time%: $(OUT)
 # ========================
 # Debug targets
 # ========================
+# Debug with one or more inputs. The program's stdin is the case file,
+# so breakpoints can be set before run / continue.
+# Usage:
+#   make debug                → debug with 1.in
+#   make debug CASES="2"      → debug with 2.in
+#   make debug CASES="1 2"    → debug 1.in, then 2.in
 debug: $(OUT)
-	@$(call check_input_file,1)
-	@if [ "$$(uname)" = "Darwin" ]; then \
-		echo "$(PURPLE)===== Running with lldb =====$(RESET)"; \
-		lldb -- $(OUT); \
-	else \
-		echo "$(PURPLE)===== Running with gdb =====$(RESET)"; \
-		gdb --args $(OUT); \
-	fi
+	@for case in $(CASES); do \
+		if [ ! -f $$case.in ]; then \
+			echo "$(RED)===== File $$case.in not found! =====$(RESET)"; \
+			exit 1; \
+		fi; \
+		echo "$(PURPLE)===== Debugging with $$case.in =====$(RESET)"; \
+		if [ "$$(uname)" = "Darwin" ]; then \
+			echo "$(PURPLE)===== Running with lldb =====$(RESET)"; \
+			lldb -o "settings set target.input-path $$(pwd)/$$case.in" -- $(OUT); \
+		else \
+			echo "$(PURPLE)===== Running with gdb =====$(RESET)"; \
+			gdb -q -ex "set exec-wrapper bash -c 'exec \"\$$0\" \"\$$@\" < $$(pwd)/$$case.in'" --args $(OUT); \
+		fi; \
+		echo ""; \
+	done
 
 valgrind: $(OUT)
 	@$(call check_input_file,1)
@@ -266,7 +279,7 @@ help:
 	@echo "  $(GREEN)time2$(RESET)        - Time execution with 2.in (debug)"
 	@echo ""
 	@echo "$(BLUE)Debug Targets:$(RESET)"
-	@echo "  $(GREEN)debug$(RESET)        - Run with gdb debugger"
+	@echo "  $(GREEN)debug$(RESET)        - Debug with lldb/gdb (CASES=\"1 2\")"
 	@echo "  $(GREEN)valgrind$(RESET)     - Run with valgrind memory checker"
 	@echo ""
 	@echo "$(BLUE)Utility Targets:$(RESET)"
@@ -277,6 +290,7 @@ help:
 	@echo ""
 	@echo "$(YELLOW)Examples:$(RESET)"
 	@echo "  make run CASES=\"1 2 3\"     - Run with test cases 1, 2, and 3"
+	@echo "  make debug CASES=\"2\"       - Debug with 2.in as stdin"
 	@echo "  make diff5                  - Compare output with 5.out"
 
 # ========================
